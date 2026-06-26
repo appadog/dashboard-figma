@@ -39,6 +39,7 @@ import {
 } from "./MonitoringGrid";
 import { nodeColors } from "./MultiLineMonitoringChart";
 import FlowComponent from "./FlowComponent";
+import DataLineageGraph from "./DataLineageGraph";
 import LogModal from "./log/LogModal";
 import { Txt } from "./typography/Text";
 import { colors } from "../styles/theme";
@@ -1762,7 +1763,7 @@ export default function RepositoryDetail({
 
   // 탭 상태 관리 (버전 정보/Detected Modules 통합 카드용)
   const [activeTab, setActiveTab] = useState<
-    "info" | "modules" | "monitoring" | "flow" | "table" | "newTable" | "twoTable"
+    "info" | "modules" | "monitoring" | "flow" | "graph" | "table" | "newTable" | "twoTable"
   >("info");
 
   // Monitoring 패널 상태 관리
@@ -2607,6 +2608,14 @@ export default function RepositoryDetail({
                   </Txt>
                 </Tab>
                 <Tab
+                  $active={activeTab === "graph"}
+                  onClick={() => setActiveTab("graph")}
+                >
+                  <Txt variant="body.medium" weight="semibold">
+                    Data Graph
+                  </Txt>
+                </Tab>
+                <Tab
                   $active={activeTab === "table"}
                   onClick={() => setActiveTab("table")}
                 >
@@ -3045,6 +3054,12 @@ export default function RepositoryDetail({
                       }
                     }}
                   />
+                </div>
+              )}
+
+              {activeTab === "graph" && (
+                <div style={{ height: "640px", width: "100%" }}>
+                  <DataLineageGraph />
                 </div>
               )}
 
